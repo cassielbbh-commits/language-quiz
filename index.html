@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>意大利语定冠词小练习</title>
+<style>
+  :root{
+    --bg:#f5f7fa;
+    --card:#ffffff;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --primary:#2563eb;
+    --ok:#16a34a;
+    --ok-bg:#e8f7ee;
+    --bad:#dc2626;
+    --bad-bg:#fdecec;
+    --border:#e5e7eb;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    font-size:16px;
+    padding-bottom:24px;
+  }
+  .app{max-width:680px;margin:0 auto;padding:16px 14px 24px;}
+
+  header.top{
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:#fff;
+    border-radius:16px;
+    padding:18px 18px 16px;
+    box-shadow:0 6px 18px rgba(37,99,235,.18);
+  }
+  header.top h1{
+    margin:0 0 8px;
+    font-size:20px;
+    font-weight:600;
+    letter-spacing:.5px;
+  }
+  .goal{
+    font-size:13.5px;
+    line-height:1.6;
+    background:rgba(255,255,255,.16);
+    border-radius:10px;
+    padding:10px 12px;
+  }
+  .goal b{font-weight:600;}
+
+  .progress-wrap{margin:16px 2px 8px;}
+  .progress-line{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  #modeTag{color:var(--primary);font-weight:600;}
+  .bar{
+    height:8px;
+    background:#e5e7eb;
+    border-radius:99px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#60a5fa,#2563eb);
+    border-radius:99px;
+    transition:width .25s ease;
+  }
+
+  .result{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 16px;
+    margin:10px 0 14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.04);
+  }
+  .result.hidden{display:none;}
+  .score-line{font-size:16px;font-weight:600;}
+  .score-line b{color:var(--primary);font-size:22px;}
+  .score-sub{font-size:13px;color:var(--muted);margin-top:2px;}
+
+  .card{
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px 16px 16px;
+    margin-bottom:14px;
+    box-shadow:0 2px 10px rgba(0,0,0,.04);
+  }
+  .qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px;}
+  .qnum{
+    flex:0 0 auto;
+    width:24px;height:24px;
+    border-radius:50%;
+    background:#eef2ff;
+    color:#4f46e5;
+    font-size:13px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .qtext{font-size:16px;line-height:1.6;}
+
+  .options{display:flex;flex-direction:column;gap:8px;}
+  .option{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    text-align:left;
+    padding:11px 13px;
+    border:1.5px solid var(--border);
+    background:#fafbfc;
+    border-radius:10px;
+    font-size:16px;
+    color:var(--text);
+    cursor:pointer;
+    font-family:inherit;
+    transition:border-color .15s, background .15s;
+  }
+  .option:active{background:#f0f4ff;}
+  .option .marker{
+    flex:0 0 auto;
+    width:22px;height:22px;
+    border-radius:6px;
+    background:#e5e7eb;
+    color:#6b7280;
+    font-size:12px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .option .opt-text{font-size:15.5px;}
+  .option.selected{border-color:var(--primary);background:#eef4ff;}
+  .option.selected .marker{background:var(--primary);color:#fff;}
+  .option.correct{border-color:var(--ok);background:var(--ok-bg);}
+  .option.correct .marker{background:var(--ok);color:#fff;}
+  .option.wrong{border-color:var(--bad);background:var(--bad-bg);}
+  .option.wrong .marker{background:var(--bad);color:#fff;}
+  .option:disabled{cursor:default;opacity:1;}
+
+  .feedback{
+    margin-top:12px;
+    border-top:1px dashed var(--border);
+    padding-top:11px;
+    font-size:13.5px;
+    line-height:1.65;
+  }
+  .fb-line{
+    padding:7px 10px;
+    border-radius:8px;
+    margin-bottom:9px;
+    font-size:13.5px;
+  }
+  .fb-ok{background:var(--ok-bg);color:#15803d;}
+  .fb-bad{background:var(--bad-bg);color:#b91c1c;}
+  .fb-note{color:#4b5563;margin:5px 0;}
+  .fb-note b{color:#111827;}
+  .fb-wrong-note{color:#6b7280;}
+
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:6px;}
+  .btn{
+    font-family:inherit;
+    font-size:16px;
+    font-weight:600;
+    border-radius:12px;
+    padding:14px;
+    border:none;
+    cursor:pointer;
+    transition:opacity .15s;
+  }
+  .btn:active{opacity:.85;}
+  .btn.primary{
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:#fff;
+    box-shadow:0 4px 12px rgba(37,99,235,.25);
+  }
+  .btn.ghost{
+    background:#fff;
+    color:var(--primary);
+    border:1.5px solid #c7d2fe;
+  }
+
+  #toast{
+    position:fixed;
+    left:50%;
+    top:14px;
+    transform:translate(-50%,-24px);
+    background:#111827;
+    color:#fff;
+    padding:10px 18px;
+    border-radius:99px;
+    font-size:14px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s, transform .25s;
+    z-index:99;
+    max-width:92vw;
+    text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.22);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="top">
+    <h1>意大利语定冠词小练习</h1>
+    <div class="goal">
+      <b>学习目标：</b>能根据阳性单数名词的<b>起始音</b>，正确选择定冠词 <b>il</b> / <b>lo</b> / <b>l'</b>。<br>
+      普通辅音开头 → il；s+辅音、z、gn、ps 等开头 → lo；元音开头 → l'。
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-line">
+      <span id="progressText">已答 0 / 5</span>
+      <span id="modeTag"></span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="progressFill"></div></div>
+  </div>
+
+  <div id="resultPanel" class="result hidden"></div>
+
+  <main id="quiz"></main>
+
+  <div class="actions" id="actions"></div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ALL_QUESTIONS = [
+    {
+      id: 1,
+      stem: "___ quaderno di Marco è nuovo.",
+      options: ["lo", "il", "l'", "le"],
+      answer: 1,
+      correctNote: "quaderno 以普通辅音 q 开头（不是 s+辅音、z、gn 等特殊组合），阳性单数定冠词用 <b>il</b>。",
+      wrongNotes: [
+        "lo 用于以 s+辅音、z、gn、ps 等开头的阳性单数名词（如 lo zaino），quaderno 不符合这个条件。",
+        "l' 用于以元音开头的名词（如 l'amico）；quaderno 以辅音开头，不能缩写。",
+        "le 是阴性复数定冠词，与阳性单数 quaderno 不一致。"
+      ]
+    },
+    {
+      id: 2,
+      stem: "___ zaino di Luca è pesante.",
+      options: ["lo", "il", "l'", "la"],
+      answer: 0,
+      correctNote: "zaino 以 <b>z</b> 开头，z 前的阳性单数定冠词要用 <b>lo</b>。",
+      wrongNotes: [
+        "il 用于普通辅音开头（如 il quaderno）；z 前不能用 il，要用 lo。",
+        "l' 只用在元音开头的名词前，z 是辅音，不适用。",
+        "la 是阴性单数定冠词，而 zaino 是阳性名词。"
+      ]
+    },
+    {
+      id: 3,
+      stem: "Stasera guardo ___ film nuovo con i miei amici.",
+      options: ["lo", "l'", "il", "i"],
+      answer: 2,
+      correctNote: "film 以普通辅音 <b>f</b> 开头，阳性单数定冠词用 <b>il</b>。",
+      wrongNotes: [
+        "lo 用于 s+辅音、z、gn、ps 等特殊辅音开头，film 不符合，应该用 il。",
+        "l' 用于元音开头，f 是辅音，不能缩写。",
+        "i 是阳性复数定冠词；这里 film 前有单数形容词 nuovo，指“那部新电影”，要用单数 il。"
+      ]
+    },
+    {
+      id: 4,
+      stem: "Ho messo ___ specchio nuovo in bagno.",
+      options: ["il", "l'", "i", "lo"],
+      answer: 3,
+      correctNote: "specchio 以 <b>s+辅音</b>（sp-）开头，这类名词前的阳性单数定冠词用 <b>lo</b>。",
+      wrongNotes: [
+        "il 只用于普通辅音开头；s+辅音前必须用 lo，不能写 il specchio。",
+        "l' 只用于元音开头，specchio 以辅音 s 开头，不适用。",
+        "i 是阳性复数定冠词，而 specchio 这里是单数。"
+      ]
+    },
+    {
+      id: 5,
+      stem: "All'aeroporto c'è ___ orologio grande sulla parete.",
+      options: ["l'", "il", "lo", "le"],
+      answer: 0,
+      correctNote: "orologio 以元音 <b>o</b> 开头，阳性单数定冠词要缩写成 <b>l'</b>。",
+      wrongNotes: [
+        "il 用于辅音开头的名词；元音开头不能说 il orologio。",
+        "lo 用于 s+辅音、z、gn、ps 等特殊辅音开头，元音前要用 l'。",
+        "le 是阴性复数定冠词，而 orologio 是阳性单数。"
+      ]
+    }
+  ];
+
+  ALL_QUESTIONS.forEach(function (q, i) {
+    q.srcIndex = i;
+  });
+
+  var state = {
+    mode: "full",
+    questions: [],
+    answers: [],
+    submitted: false,
+    score: 0,
+    total: 0
+  };
+
+  var quizEl = document.getElementById("quiz");
+  var actionsEl = document.getElementById("actions");
+  var resultEl = document.getElementById("resultPanel");
+  var progressTextEl = document.getElementById("progressText");
+  var progressFillEl = document.getElementById("progressFill");
+  var modeTagEl = document.getElementById("modeTag");
+  var toastEl = document.getElementById("toast");
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastEl._timer);
+    toastEl._timer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2600);
+  }
+
+  function updateProgress() {
+    var answered = state.answers.filter(function (a) { return a !== null; }).length;
+    var total = state.questions.length;
+    progressTextEl.textContent = "已答 " + answered + " / " + total;
+    progressFillEl.style.width = (total ? (answered / total) * 100 : 0) + "%";
+    modeTagEl.textContent = state.mode === "review" ? "· 错题重练" : "";
+  }
+
+  function renderResult() {
+    if (!state.submitted) {
+      resultEl.classList.add("hidden");
+      resultEl.innerHTML = "";
+      return;
+    }
+    resultEl.classList.remove("hidden");
+    var wrong = state.total - state.score;
+    resultEl.innerHTML =
+      '<div class="score-line">本轮得分：<b>' + state.score + '</b> / ' + state.total + '</div>' +
+      '<div class="score-sub">' +
+      (wrong === 0 ? "全部正确，太棒了！" : "还有 " + wrong + " 题需要再练一次。") +
+      "</div>";
+  }
+
+  function renderQuiz() {
+    quizEl.innerHTML = "";
+
+    state.questions.forEach(function (q, qi) {
+      var card = document.createElement("section");
+      card.className = "card";
+      card.dataset.qcard = String(qi);
+
+      var head = document.createElement("div");
+      head.className = "qhead";
+      head.innerHTML =
+        '<span class="qnum">' + (qi + 1) + "</span>" +
+        '<span class="qtext">' + escapeHtml(q.stem) + "</span>";
+      card.appendChild(head);
+
+      var opts = document.createElement("div");
+      opts.className = "options";
+
+      q.options.forEach(function (opt, oi) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        btn.dataset.q = String(qi);
+        btn.dataset.o = String(oi);
+
+        var selected = state.answers[qi] === oi;
+        if (selected) btn.classList.add("selected");
+
+        if (state.submitted) {
+          if (oi === q.answer) {
+            btn.classList.add("correct");
+          } else if (selected) {
+            btn.classList.add("wrong");
+          }
+          btn.disabled = true;
+        }
+
+        var marker = document.createElement("span");
+        marker.className = "marker";
+        marker.textContent = String.fromCharCode(65 + oi);
+
+        var text = document.createElement("span");
+        text.className = "opt-text";
+        text.textContent = opt;
+
+        btn.appendChild(marker);
+        btn.appendChild(text);
+        opts.appendChild(btn);
+      });
+
+      card.appendChild(opts);
+
+      if (state.submitted) {
+        var chosen = state.answers[qi];
+        var isRight = chosen === q.answer;
+
+        var fb = document.createElement("div");
+        fb.className = "feedback";
+
+        var html = "";
+        html +=
+          '<div class="fb-line ' + (isRight ? "fb-ok" : "fb-bad") + '">' +
+          (isRight ? "✓ 你选了 " : "✗ 你选了 ") +
+          "<b>" + escapeHtml(q.options[chosen]) + "</b>" +
+          "　｜　正确答案：<b>" + escapeHtml(q.options[q.answer]) + "</b>" +
+          "</div>";
+
+        html += '<div class="fb-note"><b>正确依据：</b>' + q.correctNote + "</div>";
+
+        q.options.forEach(function (opt, oi) {
+          if (oi === q.answer) return;
+          html +=
+            '<div class="fb-note fb-wrong-note"><b>' +
+            escapeHtml(opt) + "</b>：" +
+            q.wrongNotes[oi] +
+            "</div>";
+        });
+
+        fb.innerHTML = html;
+        card.appendChild(fb);
+      }
+
+      quizEl.appendChild(card);
+    });
+  }
+
+  function renderActions() {
+    actionsEl.innerHTML = "";
+
+    if (!state.submitted) {
+      var submitBtn = document.createElement("button");
+      submitBtn.type = "button";
+      submitBtn.className = "btn primary";
+      submitBtn.textContent = "交卷";
+      submitBtn.addEventListener("click", submitQuiz);
+      actionsEl.appendChild(submitBtn);
+      return;
+    }
+
+    if (state.score < state.total) {
+      var reviewBtn = document.createElement("button");
+      reviewBtn.type = "button";
+      reviewBtn.className = "btn primary";
+      reviewBtn.textContent = "只练错题";
+      reviewBtn.addEventListener("click", startReview);
+      actionsEl.appendChild(reviewBtn);
+    }
+
+    var redoBtn = document.createElement("button");
+    redoBtn.type = "button";
+    redoBtn.className = "btn ghost";
+    redoBtn.textContent = "全部重做";
+    redoBtn.addEventListener("click", initFull);
+    actionsEl.appendChild(redoBtn);
+  }
+
+  function render() {
+    updateProgress();
+    renderResult();
+    renderQuiz();
+    renderActions();
+  }
+
+  function submitQuiz() {
+    var missing = [];
+    state.answers.forEach(function (a, i) {
+      if (a === null) missing.push(i + 1);
+    });
+
+    if (missing.length > 0) {
+      showToast("第 " + missing.join("、") + " 题还没有作答，请先选择。");
+      var firstCard = document.querySelector('[data-qcard="' + (missing[0] - 1) + '"]');
+      if (firstCard) {
+        firstCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
+    state.score = state.questions.reduce(function (sum, q, i) {
+      return sum + (state.answers[i] === q.answer ? 1 : 0);
+    }, 0);
+
+    state.submitted = true;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function startReview() {
+    var wrongSrcIndexes = [];
+    state.questions.forEach(function (q, i) {
+      if (state.answers[i] !== q.answer) {
+        wrongSrcIndexes.push(q.srcIndex);
+      }
+    });
+
+    if (wrongSrcIndexes.length === 0) return;
+
+    state.mode = "review";
+    state.questions = wrongSrcIndexes.map(function (idx) {
+      return ALL_QUESTIONS[idx];
+    });
+    state.answers = state.questions.map(function () { return null; });
+    state.submitted = false;
+    state.score = 0;
+    state.total = state.questions.length;
+
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function initFull() {
+    state.mode = "full";
+    state.questions = ALL_QUESTIONS.slice();
+    state.answers = state.questions.map(function () { return null; });
+    state.submitted = false;
+    state.score = 0;
+    state.total = state.questions.length;
+
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  quizEl.addEventListener("click", function (e) {
+    if (state.submitted) return;
+    var btn = e.target.closest ? e.target.closest(".option") : null;
+    if (!btn) return;
+
+    var qi = parseInt(btn.dataset.q, 10);
+    var oi = parseInt(btn.dataset.o, 10);
+    if (isNaN(qi) || isNaN(oi)) return;
+
+    state.answers[qi] = oi;
+
+    var card = quizEl.querySelector('[data-qcard="' + qi + '"]');
+    if (card) {
+      var allOpts = card.querySelectorAll(".option");
+      for (var i = 0; i < allOpts.length; i++) {
+        var o = allOpts[i];
+        if (parseInt(o.dataset.o, 10) === oi) {
+          o.classList.add("selected");
+        } else {
+          o.classList.remove("selected");
+        }
+      }
+    }
+
+    updateProgress();
+  });
+
+  initFull();
+})();
+</script>
+</body>
+</html>
